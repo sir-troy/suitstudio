@@ -277,7 +277,7 @@ select,input[type=text]{width:100%;background:var(--panel2);border:1px solid var
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4427223480429053"
      crossorigin="anonymous"></script>
 </head>
-<body>
+<body><div id="v3wait" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:rgba(10,11,14,.82);backdrop-filter:blur(6px)"><style>@keyframes v3spin{to{transform:rotate(360deg)}}</style><div style="background:#17191f;border:1px solid #2c2f38;border-radius:18px;padding:28px 32px;text-align:center;color:#ede7db;font:15px Manrope,system-ui,sans-serif;max-width:320px"><div style="width:46px;height:46px;margin:0 auto 14px;border:4px solid #3a3d47;border-top-color:#c9a55c;border-radius:50%;animation:v3spin .9s linear infinite"></div><b style="display:block;font-size:17px;margin-bottom:4px">Preparing your 3D model…</b><span style="opacity:.75">This takes a few seconds the first time.</span></div></div><script>setTimeout(function(){var w=document.getElementById("v3wait");if(w)w.remove()},25000)</script>
 <header>
   <div class="brand"><h1>Suit <em>&amp;</em> Tie Studio</h1></div>
   <nav class="stepper" id="stepper" aria-label="Steps">
@@ -1159,7 +1159,7 @@ function makeEnv(renderer){
 
 function init3D(){
   const fb=$('#fb3d');
-  if(!window.THREE){fb.style.display='grid';fb.textContent='3D library could not load. Check your connection; the 2D view still works.';return}
+  if(!window.THREE){fb.style.display='grid';fb.textContent='3D library could not load. Check your connection; the 2D view still works.';const w=document.getElementById('v3wait');if(w)w.remove();return}
   const cv=$('#c3d');
   try{V3.r=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){fb.style.display='grid';return}
   const r=V3.r;r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
@@ -1190,7 +1190,7 @@ function init3D(){
   new ResizeObserver(resize3D).observe($('#v3d'));
   V3.ok=true;resize3D();
   $('#load3d').hidden=false;
-  loadHuman().then(H=>{V3.H=H;V3.ready=true;$('#load3d').hidden=true;applyTheme();buildHuman()}).catch(err=>{console.error(err);$('#load3d').textContent='Could not load the 3D model.'});
+  loadHuman().then(H=>{V3.H=H;V3.ready=true;$('#load3d').hidden=true;applyTheme();buildHuman();requestAnimationFrame(()=>requestAnimationFrame(()=>{const w=document.getElementById('v3wait');if(w)w.remove()}))}).catch(err=>{console.error(err);$('#load3d').textContent='Could not load the 3D model.';const w=document.getElementById('v3wait');if(w)w.remove()});
 }
 function resize3D(){if(!V3.ok)return;const el=$('#v3d'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;V3.r.setSize(w,h,false);V3.cam.aspect=w/h;V3.cam.updateProjectionMatrix()}
 
