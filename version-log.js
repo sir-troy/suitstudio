@@ -4,6 +4,14 @@ window.USEFUL_VERSION_LOG = {
   "app": "Suit & Tie Studio",
   "entries": [
     {
+      "version": "1.1",
+      "date": "2026-12-04",
+      "notes": [
+        "An illustrated guide on the page: how it works, tips and common questions",
+        "A loading card while the 3D model gets ready"
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-27",
       "notes": [
