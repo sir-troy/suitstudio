@@ -4,6 +4,13 @@ window.USEFUL_VERSION_LOG = {
   "app": "Suit & Tie Studio",
   "entries": [
     {
+      "version": "1.2",
+      "date": "2026-12-29",
+      "notes": [
+        "PDF report: Powered by line and a faint logo behind the page"
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-04",
       "notes": [
